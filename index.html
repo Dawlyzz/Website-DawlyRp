@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawly RP | FiveM Server</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<script>
+  document.onkeydown = function(e) {
+    if (e.keyCode === 123) {
+      alert("يلا من هنا");
+      return false;
+    }
+  };
+</script>
+
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        document.getElementById("loader").style.display = "none"; 
+        document.getElementById("content").style.display = "block";
+      }, 5000); 
+    };
+  </script>
+
+<script>
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert("يلا من هنا");
+  });
+</script>
+
+
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { background: #0b1220; color: #fff; overflow-x: hidden; }
+    #loader {
+      position: fixed; inset: 0;
+      background: #020617;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 99999;
+      font-size: 22px;
+      color: #3b82f6;
+    }
+.play {
+  display: inline-block;
+  margin-top: 15px;
+  background: #3b82f6;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+}
+
+    #progress {
+      position: fixed; top: 0; right: 0;
+      height: 3px; background: #3b82f6;
+      z-index: 9999; width: 0%;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 8%;
+      background: rgba(11,18,32,.9);
+      backdrop-filter: blur(10px);
+    }
+    nav h1 { color: #3b82f6; font-size: 26px; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { color: #fff; text-decoration: none; transition: .3s; }
+    nav ul li a:hover { color: #3b82f6; }
+
+    /* Hero */
+    header {
+      height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    #bg-video {
+      position: absolute; top: 50%; left: 50%;
+      width: 120%; height: 120%;
+      transform: translate(-50%, -50%);
+      object-fit: cover; z-index: 1;
+    }
+    .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(rgba(11,18,32,.75), rgba(11,18,32,.9));
+      z-index: 2;
+    }
+    .hero-content { z-index: 3; position: relative; }
+    header h2 {
+      font-size: 72px; font-weight: 800;
+      text-shadow: 0 0 15px rgba(59,130,246,.7);
+    }
+    header span { color: #3b82f6; }
+    header p { margin: 20px 0; font-size: 22px; color: #cbd5e1; }
+
+    .hero-btns a {
+      display: inline-block; margin: 10px;
+      padding: 15px 35px; border-radius: 40px;
+      text-decoration: none; font-size: 18px;
+      transition: .4s; position: relative;
+    }
+    .hero-btns a:hover { transform: translateY(-6px) scale(1.05); }
+    .discord { background: #5865F2; color: #fff; }
+    .play { background: #3b82f6; color: #fff; }
+
+    section { padding: 100px 8%; }
+    section h3 { font-size: 40px; margin-bottom: 20px; }
+    section p { max-width: 700px; color: #cbd5e1; }
+
+    .cards {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 25px;
+    }
+    .card {
+      background: linear-gradient(145deg,#0f172a,#020617);
+      padding: 35px; border-radius: 20px;
+      transition: .4s;
+      box-shadow: 0 0 30px rgba(59,130,246,.15);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 40px rgba(59,130,246,.4);
+    }
+    .card h4 { color: #3b82f6; margin-bottom: 10px; }
+
+    .price { font-size: 26px; color: #22c55e; }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+    }
+
+    #top {
+      position: fixed; bottom: 30px; left: 30px;
+      background: #3b82f6; color: #fff;
+      border: none; border-radius: 50%;
+      padding: 12px 16px;
+      cursor: pointer; display: none;
+    }
+
+    @media(max-width:768px){
+      header h2 { font-size: 46px; }
+      nav ul { display: none; }
+      #bg-video { display: none; }
+    }
+
+     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { background: #0b1220; color: #fff; overflow-x: hidden; }
+
+    /* Loading Screen */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loader-circle {
+      border: 10px solid #f3f3f3; /* اللون الرمادي الفاتح */
+      border-top: 10px solid #3b82f6; /* اللون الأزرق */
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: spin 2s linear infinite;
+    }
+
+    /* الرسوم المتحركة */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 8%;
+      background: rgba(11,18,32,.9);
+      backdrop-filter: blur(10px);
+    }
+    nav h1 { color: #3b82f6; font-size: 26px; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { color: #fff; text-decoration: none; transition: .3s; }
+    nav ul li a:hover { color: #3b82f6; }
+
+    /* Hero */
+    header {
+      height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    #bg-video {
+      position: absolute; top: 50%; left: 50%;
+      width: 120%; height: 120%;
+      transform: translate(-50%, -50%);
+      object-fit: cover; z-index: 1;
+    }
+    .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(rgba(11,18,32,.75), rgba(11,18,32,.9));
+      z-index: 2;
+    }
+    .hero-content { z-index: 3; position: relative; }
+    header h2 {
+      font-size: 72px; font-weight: 800;
+      text-shadow: 0 0 15px rgba(59,130,246,.7);
+    }
+    header span { color: #3b82f6; }
+    header p { margin: 20px 0; font-size: 22px; color: #cbd5e1; }
+
+    .hero-btns a {
+      display: inline-block; margin: 10px;
+      padding: 15px 35px; border-radius: 40px;
+      text-decoration: none; font-size: 18px;
+      transition: .4s; position: relative;
+    }
+    .hero-btns a:hover { transform: translateY(-6px) scale(1.05); }
+    .discord { background: #5865F2; color: #fff; }
+    .play { background: #3b82f6; color: #fff; }
+
+    section { padding: 100px 8%; }
+    section h3 { font-size: 40px; margin-bottom: 20px; }
+    section p { max-width: 700px; color: #cbd5e1; }
+
+    .cards {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 25px;
+    }
+    .card {
+      background: linear-gradient(145deg,#0f172a,#020617);
+      padding: 35px; border-radius: 20px;
+      transition: .4s;
+      box-shadow: 0 0 30px rgba(59,130,246,.15);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 40px rgba(59,130,246,.4);
+    }
+    .card h4 { color: #3b82f6; margin-bottom: 10px; }
+
+    .price { font-size: 26px; color: #22c55e; }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+    }
+
+    #top {
+      position: fixed; bottom: 30px; left: 30px;
+      background: #3b82f6; color: #fff;
+      border: none; border-radius: 50%;
+      padding: 12px 16px;
+      cursor: pointer; display: none;
+    }
+
+    @media(max-width:768px){
+      header h2 { font-size: 46px; }
+      nav ul { display: none; }
+      #bg-video { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+<nav>
+  <h1>Dawly RP</h1>
+  <ul>
+    <li><a href="#about">عن السيرفر</a></li>
+    <li><a href="#applications">التقديمات</a></li> <!-- جديد -->
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#store">المتجر</a></li>
+    <li><a href="#discord">ديسكورد</a></li>
+  </ul>
+</nav>
+
+<header>
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <div class="hero-content" data-aos="fade-up">
+    <h2><span>Dawly</span> RP</h2>
+    <p>تجربة رول بلاي عالمية بمعايير احترافية عالية</p>
+    <div class="hero-btns">
+      <a class="discord" href="#discord">Discord</a>
+      <a class="play" href="#">Play Now</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" data-aos="fade-right">
+  <h3>عن Dawly RP</h3>
+  <p>
+    Dawly RP هو سيرفر رول بلاي احترافي يقدم تجربة لعب واقعية بمعايير عالمية،
+    أنظمة متطورة، طاقم إداري محترف، وقوانين صارمة تضمن أفضل تجربة لعب.
+  </p>
+</section>
+
+<section id="applications" data-aos="fade-up">
+  <h3>التقديمات</h3>
+  <p>
+    يمكنك التقديم للانضمام إلى طاقم Dawly RP في التخصصات المختلفة.
+    يتم التقديم من خلال صفحة مخصصة.
+  </p>
+
+  <div class="cards">
+
+    <div class="card" onclick="goApply()">
+      <h4>تقديم سابورت</h4>
+      <p>مساعدة اللاعبين ومتابعة المشاكل</p>
+      <span class="play">قدّم الآن</span>
+    </div>
+
+    <div class="card" onclick="goApply()">
+      <h4>تقديم إدارة</h4>
+      <p>الإشراف على السيرفر وتطبيق القوانين</p>
+      <span class="play">قدّم الآن</span>
+    </div>
+
+    <div class="card" onclick="goApply()">
+      <h4>تقديم مبرمج</h4>
+      <p>تطوير السكربتات والأنظمة</p>
+      <span class="play">قدّم الآن</span>
+    </div>
+
+    <div class="card" onclick="goApply()">
+      <h4>تقديم مابر</h4>
+      <p>تصميم وتعديل الخرائط</p>
+      <span class="play">قدّم الآن</span>
+    </div>
+
+    <div class="card" onclick="goApply()">
+      <h4>تقديم ديزاينر</h4>
+      <p>تصميم واجهات وصور السيرفر</p>
+      <span class="play">قدّم الآن</span>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="features" data-aos="fade-left">
+  <h3>مميزات السيرفر</h3>
+  <div class="cards">
+    <div class="card"><h4>RP واقعي</h4><p>تجربة تحاكي الواقع بقوانين صارمة.</p></div>
+    <div class="card"><h4>إدارة محترفة</h4><p>طاقم إداري متواجد 24/7.</p></div>
+    <div class="card"><h4>سكربتات حصرية</h4><p>أنظمة مطورة خصيصًا للسيرفر.</p></div>
+  </div>
+</section>
+
+<section data-aos="zoom-in">
+  <h3>إحصائيات السيرفر</h3>
+  <div class="cards">
+    <div class="card">
+      <h4 id="players">...</h4>
+      <p>Players Online</p>
+    </div>
+    <div class="card">
+      <h4 id="jobs">...</h4>
+      <p>Jobs</p>
+    </div>
+    <div class="card">
+      <h4 id="cars">...</h4>
+      <p>Cars</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="store" data-aos="fade-up">
+  <h3>المتجر</h3>
+  <div class="cards">
+    <div class="card"><h4>VIP Bronze</h4><p>مميزات أساسية</p><div class="price">$5</div></div>
+    <div class="card"><h4>VIP Gold</h4><p>مزايا إضافية</p><div class="price">$10</div></div>
+    <div class="card"><h4>VIP Platinum</h4><p>أفضل تجربة لعب</p><div class="price">$20</div></div>
+  </div>
+</section>
+
+<section id="discord" data-aos="zoom-in">
+  <h3>انضم إلى ديسكورد</h3>
+  <p>تواصل مع الإدارة واللاعبين وكن جزءًا من مجتمع Dawly RP.</p>
+  <div class="hero-btns">
+    <a class="discord" href="https://discord.gg/P9n8sJV4" target="_blank">Join Discord</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dawly RP - All Rights Reserved</p>
+</footer>
+
+<button id="top">↑</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1200, once: true });
+
+  window.onload = () => document.getElementById("loader").style.display = "none";
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement;
+    document.getElementById("progress").style.width =
+      (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+
+    document.getElementById("top").style.display =
+      window.scrollY > 400 ? "block" : "none";
+  });
+
+  document.getElementById("top").onclick = () =>
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+
+    
+</script>
+<script>
+  function goApply() {
+    window.location.href = "apply.html";
+  }
+</script>
+<script>
+fetch("api/server-stats.php")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("players").innerText =
+      data.players + "/" + data.maxPlayers;
+
+    document.getElementById("jobs").innerText = data.jobs;
+    document.getElementById("cars").innerText = data.cars;
+  })
+  .catch(() => {
+    document.getElementById("players").innerText = "Offline";
+  });
+</script>
+
+</body>
+</html>
